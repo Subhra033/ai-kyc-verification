@@ -1,0 +1,58 @@
+{
+  "name": "veriky-ai",
+  "version": "3.0.0",
+  "description": "Advanced AI-powered KYC Document Verification System",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm start",
+    "start": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "build": "npm run build:frontend",
+    "build:frontend": "cd frontend && npm run build",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && npm test",
+    "test:frontend": "cd frontend && npm test",
+    "clean": "rm -rf node_modules && cd backend && rm -rf node_modules && cd ../frontend && rm -rf node_modules",
+    "setup": "npm run install:all && npm run build",
+    "clear-demo": "cd backend && node clear_demo_data.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": [
+    "kyc",
+    "ai",
+    "ocr",
+    "verification",
+    "banking",
+    "react",
+    "nodejs",
+    "express",
+    "tailwindcss"
+  ],
+  "author": "VeriTrust Bank",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/veriky-ai.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/veriky-ai/issues"
+  },
+  "homepage": "https://github.com/yourusername/veriky-ai#readme",
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "dependencies": {
+    "nodemailer": "^7.0.5"
+  }
+}
